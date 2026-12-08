@@ -1,17 +1,17 @@
 plugins {
-    id("com.google.gms.google-services")
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.gms.google-services")
 }
 
 android {
-    namespace = "com.franlop.android_firebase"
+    namespace = "com.diegofirebase"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.franlop.android_firebase"
+        applicationId = "com.diegofirebase"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -54,7 +54,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
 
     implementation("androidx.navigation:navigation-compose:2.8.0")

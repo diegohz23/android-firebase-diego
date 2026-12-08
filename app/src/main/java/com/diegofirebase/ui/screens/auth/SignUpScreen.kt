@@ -1,5 +1,6 @@
-package com.franlop.android_firebase.ui.screens.auth
+package com.diegofirebase.ui.screens.auth
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,9 +33,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.franlop.android_firebase.ui.navigation.Routes
-import com.franlop.android_firebase.ui.theme.Purple40
-import com.franlop.android_firebase.utils.AnalyticsManager
+import com.diegofirebase.ui.navigation.Routes
+import com.diegofirebase.ui.theme.Purple40
+import com.diegofirebase.utils.AnalyticsManager
+import com.diegofirebase.utils.AuthManager
+import com.diegofirebase.utils.AuthRes
+import kotlinx.coroutines.launch
 
 @Composable
 fun SignUpScreen(analytics: AnalyticsManager, navigation: NavController) {
@@ -45,6 +49,7 @@ fun SignUpScreen(analytics: AnalyticsManager, navigation: NavController) {
     var password by remember { mutableStateOf("") }
 
     val scope = rememberCoroutineScope()
+    val authManager = remember { AuthManager(context) }
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -60,7 +65,8 @@ fun SignUpScreen(analytics: AnalyticsManager, navigation: NavController) {
             label = { Text(text = "Correo electrónico") },
             value = email,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            onValueChange = { email = it })
+            onValueChange = { email = it }
+        )
 
         Spacer(modifier = Modifier.height(20.dp))
         TextField(
@@ -68,13 +74,32 @@ fun SignUpScreen(analytics: AnalyticsManager, navigation: NavController) {
             value = password,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            onValueChange = { password = it })
+            onValueChange = { password = it }
+        )
 
         Spacer(modifier = Modifier.height(30.dp))
         Box(modifier = Modifier.padding(40.dp, 0.dp, 40.dp, 0.dp)) {
             Button(
                 onClick = {
-
+                    if (email.isBlank() || password.length < 6) {
+                        Toast.makeText(context, "Correo obligatorio y contraseña de mínimo 6 caracteres", Toast.LENGTH_SHORT).show()
+                        return@Button
+                    }
+                    scope.launch {
+                        when (val result = authManager.createUserWithEmailAndPassword(email.trim(), password)) {
+                            is AuthRes.Success -> {
+                                analytics.logButtonClicked("Click: Registrarse")
+                                Toast.makeText(context, "Cuenta creada", Toast.LENGTH_SHORT).show()
+                                navigation.navigate(Routes.Home.route) {
+                                    popUpTo(Routes.Login.route) { inclusive = true }
+                                }
+                            }
+                            is AuthRes.Error -> {
+                                analytics.logError("Registro: ${result.errorMessage}")
+                                Toast.makeText(context, result.errorMessage, Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }
                 },
                 shape = RoundedCornerShape(50.dp),
                 modifier = Modifier

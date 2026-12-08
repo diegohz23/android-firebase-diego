@@ -1,4 +1,4 @@
-package com.franlop.android_firebase.ui.navigation
+package com.diegofirebase.ui.navigation
 
 sealed class Routes(val route: String) {
     object Login : Routes("Login Screen")

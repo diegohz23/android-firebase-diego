@@ -1,4 +1,4 @@
-package com.franlop.android_firebase.utils
+package com.diegofirebase.utils
 
 import android.content.Context
 import android.os.Bundle

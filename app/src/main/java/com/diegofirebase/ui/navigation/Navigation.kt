@@ -1,4 +1,4 @@
-package com.franlop.android_firebase.ui.navigation
+package com.diegofirebase.ui.navigation
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -6,32 +6,34 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.franlop.android_firebase.ui.screens.HomeScreen
-import com.franlop.android_firebase.ui.screens.Screen
-import com.franlop.android_firebase.ui.screens.auth.ForgotPasswordScreen
-import com.franlop.android_firebase.ui.screens.auth.LoginScreen
-import com.franlop.android_firebase.ui.screens.auth.SignUpScreen
-import com.franlop.android_firebase.utils.AnalyticsManager
+import com.diegofirebase.ui.screens.HomeScreen
+import com.diegofirebase.ui.screens.Screen
+import com.diegofirebase.ui.screens.auth.ForgotPasswordScreen
+import com.diegofirebase.ui.screens.auth.LoginScreen
+import com.diegofirebase.ui.screens.auth.SignUpScreen
+import com.diegofirebase.utils.AnalyticsManager
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun Navigation(context: Context, navController: NavHostController = rememberNavController()) {
-    var analytics: AnalyticsManager = AnalyticsManager(context)
+    val analytics = AnalyticsManager(context)
 
     Screen {
         NavHost(
             navController = navController,
-            startDestination = Routes.Login.route
+            startDestination = if (FirebaseAuth.getInstance().currentUser != null) Routes.Home.route else Routes.Login.route
         ) {
             composable(Routes.Login.route) {
                 LoginScreen(
                     analytics = analytics,
-                    navigation = navController,
+                    navigation = navController
                 )
             }
             composable(Routes.Home.route) {
                 HomeScreen(
                     analytics = analytics,
-                    navigation = navController)
+                    navigation = navController
+                )
             }
             composable(Routes.SignUp.route) {
                 SignUpScreen(

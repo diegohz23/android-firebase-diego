@@ -34,8 +34,8 @@ class AnalyticsManager(context: Context) {
 
     fun logError(error: String) {
         val params = Bundle().apply {
-            putString("error", error)
+            putString("error_message", error)
         }
-        logEvent("error", params)
+        logEvent("app_error", params)
     }
 }

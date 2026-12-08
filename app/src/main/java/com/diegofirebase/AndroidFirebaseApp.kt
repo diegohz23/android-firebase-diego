@@ -13,11 +13,7 @@ class AndroidFirebaseApp : Application() {
     override fun onCreate() {
         super.onCreate()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                FCM_CHANNEL_ID,
-                "Notificaciones",
-                NotificationManager.IMPORTANCE_HIGH
-            )
+            val channel = NotificationChannel(FCM_CHANNEL_ID, "Notificaciones", NotificationManager.IMPORTANCE_HIGH)
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
     }
